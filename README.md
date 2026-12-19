@@ -108,14 +108,14 @@ Before you begin, make sure you have:
 
 ## Setup & Installation
 
-### 1️ Clone the repository
+### 1️. Clone the repository
 
 ```bash
 git clone https://github.com/<your-username>/DB_Ecommerce.git
 cd DB_Ecommerce
 ```
 
-### 2️ Create and activate a virtual environment
+### 2️. Create and activate a virtual environment
 
 **Windows (PowerShell):**
 
@@ -138,13 +138,13 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3️ Install dependencies
+### 3️. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4️ Configure environment variables
+### 4️. Configure environment variables
 
 Create a file named **`.env`** in the root of the project containing **exactly** these three variables:
 
@@ -164,7 +164,7 @@ MONGO_PASSWORD=yourDatabasePassword
 
 If any of the three variables is missing, the app exits immediately and prints the expected `.env` format.
 
-### 5 Whitelist your IP address in MongoDB Atlas
+### 5. Whitelist your IP address in MongoDB Atlas
 
 > [!WARNING]
 > **You MUST whitelist your current IP address in the MongoDB Atlas _Network Access_ dashboard.**
@@ -273,6 +273,6 @@ The application is configured with a **5-second connection timeout** (`serverSel
 
 Thank you to everyone who contributed to this project!
 
-| Name                     | Role                    | GitHub                                     |
-| ------------------------ | ----------------------- | ------------------------------------------ |
-| Karabo Siyabonga Mgwenya | `[Role / Contribution]` | [`@username`](https://github.com/username) |
+| Name                     | Role                                         | GitHub                                     |
+| ------------------------ | -------------------------------------------- | ------------------------------------------ |
+| Karabo Siyabonga Mgwenya | Team member, CS Databases Practical 2 (2025) | [@kaybee574](https://github.com/kaybee574) |
