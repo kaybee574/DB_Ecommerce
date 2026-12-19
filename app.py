@@ -380,6 +380,25 @@ def pipeline2():
 # CRUD Function Templates
 # -------------------------
 
+# Print: prints out the output from create and delete operations
+def print_users_table(docs):
+    headers = ["ID", "Name", "Email", "Street", "City", "Zip", "Country"]
+    rows = []
+    for d in docs:
+        a = d.get("address") or {}
+        rows.append([str(d.get("_id", "")), d.get("name") or "", d.get("email") or "",
+                     a.get("street") or "", a.get("city") or "",
+                     a.get("zip") or "", a.get("country") or ""])
+    widths = [max(len(h), *(len(r[i]) for r in rows)) for i, h in enumerate(headers)]
+    line = "+-" + "-+-".join("-" * w for w in widths) + "-+"
+    fmt = lambda r: "| " + " | ".join(c.ljust(w) for c, w in zip(r, widths)) + " |"
+    print(line); print(fmt(headers)); print(line)
+    for r in rows:
+        print(fmt(r))
+    print(line)
+    print(f"{len(rows)} document(s)")
+
+
 # Create: insert a single document into collection
 def create_document(doc, users, attempts=4):
     # Stop trying after max attempts
@@ -416,20 +435,27 @@ def create_documents(doc, users, attempts=4):
 
 
 # Read: Fetch All documents or only those matching a search
+# def read_all_documents(search=None):
+#     if (search is None):
+#         # No filter then retrieve all
+#         criteria = list(db.users.find())
+#     else:
+#         # Apply Filter
+#         criteria = list(db.users.find(search))
+#     # If no documents
+#     if len(criteria) == 0:
+#         print("No documents found")
+#         return
+#     # Print each document found
+#     for cust in criteria:
+#         print(cust)
+
 def read_all_documents(search=None):
-    if (search is None):
-        # No filter then retrieve all
-        criteria = list(db.users.find())
-    else:
-        # Apply Filter
-        criteria = list(db.users.find(search))
-    # If no documents
-    if len(criteria) == 0:
+    docs = list(db.users.find(search or {}))
+    if not docs:
         print("No documents found")
         return
-    # Print each document found
-    for cust in criteria:
-        print(cust)
+    print_users_table(docs)
 
 
 # UPDATE: Update a single document
@@ -471,12 +497,35 @@ def update_documents(find, replace, attempts=4):
 
 
 # Delete: remove documents (single or all)
+# def delete_document(search=None):
+#     try:
+#         if search is None:
+#             print(db.users.delete_many({}))
+#         else:
+#             print(db.users.delete_one(search))
+#     except Exception as e:
+#         print("Unsuccessful execution of command", e)
+
 def delete_document(search=None):
     try:
         if search is None:
-            print(db.users.delete_many({}))
+            docs = list(db.users.find())
+            if not docs:
+                print("No documents to delete")
+                return
+            if input(f"Delete ALL {len(docs)} users? Type YES to confirm: ") != "YES":
+                print("Cancelled.")
+                return
+            db.users.delete_many({})
         else:
-            print(db.users.delete_one(search))
+            doc = db.users.find_one(search)
+            if doc is None:
+                print("No matching document found")
+                return
+            db.users.delete_one({"_id": doc["_id"]})
+            docs = [doc]
+        print("Deleted:")
+        print_users_table(docs)
     except Exception as e:
         print("Unsuccessful execution of command", e)
 
@@ -499,7 +548,7 @@ def menu():
         print("9. AND Query: Electronics under $200")
         print("10. OR Query: Beauty OR Clothing")
         print("11. NOT Query: Not Electronics nor Toys")
-        print("12. Comparison and element Query: Electronics priced between $200 and $1000")
+        print("12. Comparison and element Query: Electronics priced between R200 and R1000")
         print("13. Products with variants field")
         print("14. In Query: Electronics/Clothing/Books")
         print("15. Review a product you have used")
@@ -514,7 +563,7 @@ def menu():
         choice = input("Enter choice: ")
 
         if choice == "1":
-            name = input("Enter customer name: ")
+            name = input("Enter customer name and surname: ")
             email = (input("Enter email: "))
             # print("Please enter your address: ")
             street = input("Please enter your street: ")
@@ -556,7 +605,7 @@ def menu():
             find = {"name": input("Enter the name of the documents you're searching for: "), "email": input("Enter email of the one you're searching for: ")}
             delete_document(find)
         elif choice == "8":
-            delete_document({})
+            delete_document()
         elif choice == "9":
             logical_query_and()
         elif choice == "10":
