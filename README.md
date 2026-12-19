@@ -34,6 +34,14 @@
 
 The project was developed as an **end-of-year university database project (2nd semester, 2025)** and demonstrates practical use of NoSQL concepts: document modelling, rich query operators, array manipulation, and multi-stage aggregation pipelines.
 
+### Project history
+
+Originally built as a team project of three for CS Databases Practical 2 (2025). Since submission, I have continued developing it on my own:
+
+- Tabulated terminal output for user records
+- Confirmation prompt before deleting all users
+- Rewritten README and setup documentation
+
 ---
 
 ## Features
